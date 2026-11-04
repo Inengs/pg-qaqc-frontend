@@ -1,5 +1,5 @@
 import { Lockup } from '../../components/Logo';
-import heroImage from '../../assets/hero.jpg';
+import heroImage from '../../assets/hero.png';
 import auditIcon from '../../assets/icons/audit.png';
 import dashboardsIcon from '../../assets/icons/dashboards.png';
 import findingsIcon from '../../assets/icons/findings.png';

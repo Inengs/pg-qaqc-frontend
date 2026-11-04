@@ -1,0 +1,33 @@
+@import 'tailwindcss';
+
+/* Design tokens. Each --color-* becomes bg-*, text-*, border-*, ring-* utilities. */
+@theme {
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --color-brand-900: #5c0000;
+  --color-brand-700: #a30f0f;
+  --color-brand-600: #ab1009;
+  --color-brand-500: #c4160f;
+
+  --color-blush-100: #ffe3e3;
+  --color-blush-200: #eba6a6;
+  --color-blush-300: #dc9a9a;
+
+  --color-accent: #ff7a45;
+  --color-surface: #fbf8f8;
+  --color-ink: #4a0d0d;
+  --color-muted: #b05a5a;
+  --color-danger: #b3261e;
+}
+
+@layer base {
+  body {
+    @apply bg-surface font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 3px solid rgb(163 15 15 / 0.45);
+    outline-offset: 2px;
+  }
+}

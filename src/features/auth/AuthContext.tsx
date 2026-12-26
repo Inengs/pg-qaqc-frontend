@@ -8,6 +8,8 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { queryClient } from '../../lib/queryClient';
 import { api, configureApi } from '../../lib/api';
 import type { Session, User } from './types';
 
@@ -43,6 +45,7 @@ interface AuthContextValue {
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
+  const navigate = useNavigate();
   const [session, setSession] = useState<Session | null>(readSession);
   const tokenRef = useRef<string | null>(session?.access_token ?? null);
 
@@ -50,7 +53,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     tokenRef.current = null;
     writeSession(null);
     setSession(null);
-  }, []);
+    queryClient.clear();
+    navigate('/login', { replace: true });
+  }, [navigate]);
 
   // Layout effect so the token getter is wired before any child effect fires a request.
   useLayoutEffect(() => {
